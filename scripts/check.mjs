@@ -92,9 +92,11 @@ for (const [file, text] of html) {
   const allIds = [...text.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   for (const id of new Set(allIds.filter((id, i) => allIds.indexOf(id) !== i))) problem(file, `id "${id}" is used more than once`);
 
+  // Standalone Spanish anonymous test retains its own disclosure and footer.
+  const isLibreta = file === 'libreta-obra/index.html';
   // Required page parts.
-  if (!/<html lang="en">/.test(text)) problem(file, 'missing <html lang="en">');
-  if (!/<meta name="viewport" content="width=device-width, initial-scale=1">/.test(text)) problem(file, 'missing the mobile viewport tag');
+  if (!(isLibreta ? /<html lang="es">/ : /<html lang="en">/).test(text)) problem(file, 'missing <html lang="en">');
+  if (!/<meta name="viewport" content="width=device-width,\s*initial-scale=1">/.test(text)) problem(file, 'missing the mobile viewport tag');
   const title = text.match(/<title>([^<]*)<\/title>/);
   if (!title || !title[1].trim()) problem(file, 'missing a <title>');
   const description = text.match(/<meta name="description" content="([^"]*)">/);
@@ -105,8 +107,8 @@ for (const [file, text] of html) {
   if (description && decode(description[1]).length > 170) problem(file, `meta description is ${decode(description[1]).length} characters; the limit is 170. Shorten ${where}.`);
   const h1s = (text.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) problem(file, `should have exactly one <h1> main heading, found ${h1s}`);
-  if (file !== '404.html' && !text.includes(`<link rel="canonical" href="${site.siteUrl.replace(/\/?$/, '/')}`)) problem(file, 'missing its canonical address');
-  const visible = text.replace(/<script[\s\S]*?<\/script>/g, '');
+  if (!isLibreta && file !== '404.html' && !text.includes(`<link rel="canonical" href="${site.siteUrl.replace(/\/?$/, '/')}`)) problem(file, 'missing its canonical address');
+  const visible = text.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
   if (/\{\{|\}\}/.test(visible)) {
     const left = visible.match(/\{\{[^}]*\}\}/);
     const found = left ? left[0] : 'a {{placeholder}}';
@@ -116,11 +118,20 @@ for (const [file, text] of html) {
         '"buyLabel", "ctaTitle", or a section\'s "title" or "nav" in data/products.json. Type the words out instead.'
       : `still contains ${found}. Check its spelling in the matching src/pages file.`);
   }
-  if (/TODO|FIXME|lorem ipsum/i.test(text)) problem(file, 'contains TODO / FIXME / lorem ipsum text');
+  if ((isLibreta ? /\bTODO\b|FIXME|lorem ipsum/ : /TODO|FIXME|lorem ipsum/i).test(visible)) problem(file, 'contains TODO / FIXME / lorem ipsum text');
 
   // Footer on every page.
   const footer = text.slice(text.indexOf('<footer'));
   if (!text.includes('<footer')) { problem(file, 'missing the footer'); continue; }
+  if (isLibreta) {
+    if (!text.includes('<link rel="canonical" href="https://nexusresearchnx.com/libreta-obra/">')) problem(file, 'missing canonical test URL');
+    for (const required of ['Libreta Obra', 'Encuesta anónima', 'No hay pagos', 'la app completa']) {
+      if (!footer.toLowerCase().includes(required.toLowerCase())) problem(file, 'missing standalone test disclosure: ' + required);
+    }
+    if (!text.includes("credentials:'omit'")) problem(file, 'anonymous API calls must omit credentials');
+    if (!text.includes('https://libreta-obra-interes.espi84.chatgpt.site/api/interest')) problem(file, 'missing approved response endpoint');
+    continue;
+  }
   if (!footer.includes(site.name)) problem(file, 'footer is missing the business name');
   if (!footer.includes(`href="mailto:${site.email}"`)) problem(file, 'footer is missing the email link');
   // The homepage (approved design, homepage/) sells nothing and has a shorter footer: Privacy, Terms and

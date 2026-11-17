@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Libreta Obra — Facturas gratis en español</title>
+<link rel="canonical" href="https://nexusresearchnx.com/libreta-obra/">
+<meta name="description" content="Haz una factura o estimado en español o bilingüe, gratis, desde tu teléfono. Versión de prueba.">
+<style>
+:root{--bg:#fbfaf7;--ink:#1d2430;--muted:#5b6574;--line:#dcd8cf;--card:#fff;--accent:#c2561a;--accent-ink:#fff;--soft:#f3ede3;--ok:#1f7a4d}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--ink:#e9e6df;--muted:#a3abb7;--line:#2f353e;--card:#1b1f26;--accent:#ee7d3d;--accent-ink:#14171c;--soft:#222831;--ok:#5ccf93}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.01em}.brand span{color:var(--accent)}
+.tag{display:inline-block;font-size:12px;background:var(--soft);color:var(--muted);padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:middle}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.12;margin:28px 0 10px;letter-spacing:-.02em}
+h2{font-size:24px;margin:36px 0 10px}
+p.lead{font-size:18px;color:var(--muted);margin:0 0 18px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:560px){.g2{grid-template-columns:1fr}}
+table.items{width:100%;border-collapse:collapse;margin-top:8px}
+table.items th{font-size:12px;color:var(--muted);text-align:left;font-weight:600;padding:4px}
+table.items td{padding:4px;vertical-align:top}
+table.items td.n{width:70px}table.items td.p{width:110px}table.items td.x{width:36px}
+.del{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+ul.plain{padding-left:20px}ul.plain li{margin:6px 0}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:640px){.price{grid-template-columns:1fr}}
+.price.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:640px){.price.two{grid-template-columns:1fr}}
+.price .card{margin:0}.price b{font-size:22px}
+.note{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;font-size:14px;color:var(--muted)}
+/* invoice preview */
+#inv{background:#fff;color:#111;border:1px solid #ccc;border-radius:6px;padding:22px;font-size:14px}
+#inv h3{margin:0 0 2px;font-size:20px}#inv .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#inv table{width:100%;border-collapse:collapse;margin:14px 0}
+#inv th,#inv td{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left}
+#inv td.r,#inv th.r{text-align:right}
+#inv .tot{display:flex;justify-content:flex-end}#inv .tot table{width:auto;min-width:240px}
+#inv .en{color:#666;font-size:.86em}
+@media print{
+ body{background:#fff}
+ header,footer,main>*:not(#inv){display:none!important}
+ main.wrap{padding:0;max-width:none}
+ #inv{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand">Libreta<span>Obra</span></span><span class="tag">versión de prueba · encuesta</span></div></header>
+<main class="wrap">
+
+<h1>Tus facturas y tus cuentas, en español.</h1>
+<p class="lead">Para contratistas y oficios: pintura, techos, plomería, electricidad, limpieza, jardinería. Haz una factura o un estimado ahora mismo, gratis. Dinos si te interesaría la app completa. Es una encuesta, no una reserva ni una compra.</p>
+<div class="row"><a class="btn" href="#factura">Hacer una factura gratis</a><a class="btn ghost" href="#interes">Dar mi opinión</a></div>
+
+<h2 id="factura">1. Factura o estimado gratis</h2>
+<p class="note">Todo se queda en tu teléfono o computadora. No guardamos ni enviamos nada. Cuando termines, toca “Imprimir / Guardar PDF”.</p>
+
+<div class="card">
+ <div class="g2">
+  <div><label for="tipo">Tipo</label><select id="tipo"><option value="f">Factura</option><option value="e">Estimado</option></select></div>
+  <div><label for="idioma">Idioma del documento</label><select id="idioma"><option value="es">Español</option><option value="b" selected>Bilingüe (español + inglés)</option><option value="en">Inglés</option></select></div>
+  <div><label for="neg">Tu negocio</label><input id="neg" placeholder="Ej. Pintura Ramírez LLC"></div>
+  <div><label for="tel">Tu teléfono o correo</label><input id="tel" placeholder="Para que el cliente te contacte"></div>
+  <div><label for="cli">Cliente</label><input id="cli" placeholder="Nombre del cliente"></div>
+  <div><label for="dir">Dirección del trabajo</label><input id="dir" placeholder="Opcional"></div>
+  <div><label for="num">Número</label><input id="num" value="001"></div>
+  <div><label for="fecha">Fecha</label><input id="fecha" type="date"></div>
+ </div>
+ <label>Trabajo y materiales</label>
+ <table class="items"><thead><tr><th>Descripción</th><th>Cant.</th><th>Precio $</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+ <button class="btn ghost" id="add" type="button" style="margin-top:6px">+ Agregar línea</button>
+ <div class="g2">
+  <div><label for="imp">Impuesto % (si aplica)</label><input id="imp" type="number" min="0" step="0.01" value="0"></div>
+  <div><label for="dep">Depósito ya pagado $</label><input id="dep" type="number" min="0" step="0.01" value="0"></div>
+ </div>
+ <label for="nota">Notas (forma de pago, garantía, fecha límite)</label>
+ <textarea id="nota" rows="2" placeholder="Ej. Pago por Zelle o cheque. 50% al empezar, 50% al terminar."></textarea>
+</div>
+
+<div id="inv" aria-live="polite"></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="print" type="button">Imprimir / Guardar PDF</button></div>
+<p class="note">Revisa qué datos pide tu estado o tu cliente en una factura. Esta herramienta solo hace el documento.</p>
+
+<h2>2. La app completa (todavía no existe — por eso preguntamos)</h2>
+<p>Estamos probando si vale la pena construirla. Esto es lo que haría:</p>
+<ul class="plain">
+ <li><b>Todo en español</b>, con facturas y estimados en español, inglés o bilingües.</li>
+ <li><b>Foto del recibo</b> de materiales y gasolina, y ya queda anotado por trabajo.</li>
+ <li><b>Quién te debe</b>: ve qué facturas están pagadas y cuáles no, y manda un recordatorio.</li>
+ <li><b>Pagos a ayudantes y subcontratistas</b> anotados en un solo lugar, para tener los datos listos a fin de año.</li>
+ <li><b>Resumen del año</b> para entregarle a tu preparador de impuestos.</li>
+</ul>
+
+<div class="price">
+ <div class="card"><div class="note">Básico</div><b>$19/mes</b><p class="note">Facturas, estimados, recibos y quién te debe.</p></div>
+ <div class="card"><div class="note">Pro</div><b>$29/mes</b><p class="note">Todo lo básico + pagos a ayudantes y resumen del año.</p></div>
+ <div class="card"><div class="note">Con revisión</div><b>$99/mes</b><p class="note">Todo lo Pro + una persona que revisa tus cuentas cada mes, en español.</p></div>
+</div>
+<p class="note">Precios de prueba. Pueden cambiar antes de abrir.</p>
+
+<h2 id="extras">Extras que estamos pensando</h2>
+<p>Para negocios que ya tienen empleados o que quieren cobrar más rápido. Tampoco existen todavía; en la encuesta te preguntamos sobre la nómina.</p>
+<div class="price two">
+ <div class="card"><div class="note">Extra · Nómina en español</div><b>+$35/mes</b><p class="note">+ $5 por empleado. Paga a tus empleados en nómina (W-2) desde la misma app, en español. Lo que pagas en sueldos queda anotado en tus cuentas solo. Se haría con una compañía de nómina como socio.</p></div>
+ <div class="card"><div class="note">Extra · Cobros</div><b>Botón “Pagar”</b><p class="note">Tu cliente paga la factura con tarjeta o banco, te llega un aviso y la factura queda marcada como pagada. Recordatorios en español o inglés. El costo por cobro se mostraría antes de usarlo.</p></div>
+</div>
+<p class="note">Precios de prueba. La nómina sería solo para empleados que ya tienes en nómina; no es asesoría de impuestos ni de empleo.</p>
+
+<h2 id="interes">¿Agregarías nómina en español?</h2><div class="card"><p>Esta es una encuesta anónima, no una reserva ni una compra. La app todavía no existe. No pedimos nombre, correo, teléfono, SSN ni datos de empleados.</p><form id="survey">
+<label>¿Tu negocio trabaja en Estados Unidos?<select name="us" required><option value="">Escoge</option><option value="yes">Sí</option><option value="no">No</option></select></label>
+<label>Empleados W-2 actuales<select name="workers" required><option value="">Escoge</option><option value="0">Ninguno</option><option value="1-2">1–2</option><option value="3-9">3–9</option><option value="10+">10 o más</option></select></label>
+<label>Plan de cuentas que escogerías<select name="plan" required><option value="">Escoge</option><option value="19">Básico $19/mes</option><option value="29">Pro $29/mes</option><option value="99">Con revisión $99/mes</option><option value="none">Ninguno</option></select></label>
+<p><b>Nómina propuesta: $35/mes + $5 por empleado, además del plan de cuentas.</b> Por ejemplo: Pro + nómina + 2 empleados = $74/mes en total. Precio de prueba, puede cambiar.</p>
+<label>¿La agregarías a ese precio total?<select name="interest" required><option value="">Escoge</option><option value="yes">Sí</option><option value="cheaper">Solo más barato</option><option value="no">No</option><option value="na">No tengo empleados</option></select></label>
+<label>¿Cómo resuelves la nómina hoy?<select name="current_method" required><option value="">Escoge</option><option value="app">Una app</option><option value="accountant">Un contador o preparador</option><option value="self">Por mi cuenta</option><option value="other">Otra forma</option><option value="na">No aplica</option></select></label>
+<p class="note">Guardamos tus selecciones, la fecha y un código general del canal que te trajo aquí. También contamos cargas de página por día y canal, no personas únicas. No guardamos direcciones IP, identificadores de dispositivo ni el contenido de tus facturas en nuestra base de datos. No se publican las respuestas. El proveedor de alojamiento puede procesar datos técnicos de conexión. No usamos tus respuestas para enviarte mensajes.</p>
+<label><input type="checkbox" required style="width:auto"> Entiendo que no es un servicio disponible ni una compra.</label>
+<button class="btn" type="submit">Enviar mi opinión</button><p id="status" role="status"></p></form></div><h2>Preguntas</h2>
+<p><b>¿Quiénes son?</b> Libreta Obra es un proyecto de prueba de un pequeño equipo. Estamos midiendo si contratistas de habla hispana quieren esta app antes de construirla.</p>
+<p><b>¿La factura gratis tiene trampa?</b> No. Funciona sin registrarte y no guarda nada.</p>
+<p><b>¿Esto es asesoría?</b> No. No es asesoría legal, contable ni de impuestos. Para eso, habla con un contador o preparador de impuestos.</p>
+</main>
+<footer><div class="wrap">
+ Libreta Obra — versión de prueba. No es asesoría legal, contable ni de impuestos. La app completa todavía no existe.<br>
+ Encuesta anónima de interés. No hay pagos, reservas ni mensajes de seguimiento.<br>
+ <span lang="en">Test version. Not legal, accounting or tax advice. The full app does not exist yet.</span>
+</div></footer>
+
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var T={
+  es:{f:"FACTURA",e:"ESTIMADO",num:"Número",fecha:"Fecha",para:"Para",dir:"Trabajo en",d:"Descripción",c:"Cant.",p:"Precio",t:"Total",sub:"Subtotal",imp:"Impuesto",dep:"Depósito pagado",due:"Total a pagar",ns:"Notas"},
+  en:{f:"INVOICE",e:"ESTIMATE",num:"Number",fecha:"Date",para:"Bill to",dir:"Job site",d:"Description",c:"Qty",p:"Price",t:"Amount",sub:"Subtotal",imp:"Tax",dep:"Deposit paid",due:"Amount due",ns:"Notes"}
+ };
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+ function L(k){var m=$("idioma").value;if(m==="es")return T.es[k];if(m==="en")return T.en[k];return T.es[k]+' <span class="en">/ '+T.en[k]+'</span>'}
+ function money(n){return "$"+(Math.round(n*100)/100).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+ function addRow(d,q,p){
+  var tr=document.createElement("tr");
+  tr.innerHTML='<td><input class="d" placeholder="Ej. Pintar sala y cocina"></td><td class="n"><input class="q" type="number" min="0" step="0.01" value="1"></td><td class="p"><input class="pr" type="number" min="0" step="0.01" value="0"></td><td class="x"><button type="button" class="del" aria-label="Quitar línea">×</button></td>';
+  if(d)tr.querySelector(".d").value=d;if(q!=null)tr.querySelector(".q").value=q;if(p!=null)tr.querySelector(".pr").value=p;
+  tr.querySelector(".del").onclick=function(){tr.remove();draw()};
+  $("rows").appendChild(tr);
+ }
+ function num(v){v=parseFloat(v);return isFinite(v)&&v>0?v:0}
+ function draw(){
+  var rows=[].slice.call($("rows").querySelectorAll("tr")),sub=0,body="";
+  rows.forEach(function(r){var d=r.querySelector(".d").value,q=num(r.querySelector(".q").value),p=num(r.querySelector(".pr").value),t=q*p;sub+=t;if(d||t)body+="<tr><td>"+esc(d)+"</td><td class=r>"+q+"</td><td class=r>"+money(p)+"</td><td class=r>"+money(t)+"</td></tr>"});
+  var tax=sub*num($("imp").value)/100,dep=num($("dep").value),due=sub+tax-dep;
+  var nota=$("nota").value,fecha=$("fecha").value;
+  $("inv").innerHTML='<div class="top"><div><h3>'+esc($("neg").value||"Tu negocio")+'</h3><div>'+esc($("tel").value)+'</div></div><div style="text-align:right"><h3>'+L($("tipo").value)+'</h3><div>'+L("num")+': '+esc($("num").value)+'</div><div>'+L("fecha")+': '+esc(fecha)+'</div></div></div>'+
+   '<p><b>'+L("para")+':</b> '+esc($("cli").value)+($("dir").value?'<br><b>'+L("dir")+':</b> '+esc($("dir").value):'')+'</p>'+
+   '<table><thead><tr><th>'+L("d")+'</th><th class=r>'+L("c")+'</th><th class=r>'+L("p")+'</th><th class=r>'+L("t")+'</th></tr></thead><tbody>'+(body||'<tr><td colspan=4 style="color:#888">—</td></tr>')+'</tbody></table>'+
+   '<div class="tot"><table><tr><td>'+L("sub")+'</td><td class=r>'+money(sub)+'</td></tr>'+(tax?'<tr><td>'+L("imp")+'</td><td class=r>'+money(tax)+'</td></tr>':'')+(dep?'<tr><td>'+L("dep")+'</td><td class=r>-'+money(dep)+'</td></tr>':'')+'<tr><td><b>'+L("due")+'</b></td><td class=r><b>'+money(due)+'</b></td></tr></table></div>'+
+   (nota?'<p><b>'+L("ns")+':</b> '+esc(nota).replace(/\n/g,"<br>")+'</p>':'');
+ }
+ var d=new Date();$("fecha").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ addRow();addRow();
+ $("add").onclick=function(){addRow();draw()};
+ document.querySelector("main").addEventListener("input",draw);
+ document.querySelector("main").addEventListener("change",draw);
+ $("print").onclick=function(){draw();window.print()};
+ draw();
+})();
+</script>
+<script>window.testSource=['ler','rcs','ushcc','fb1','fb2','fb3','video1','video2','qa'].includes(new URLSearchParams(location.search).get('src'))?new URLSearchParams(location.search).get('src'):'direct';fetch('https://libreta-obra-interes.espi84.chatgpt.site/api/visit',{credentials:'omit',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:window.testSource})}).catch(()=>{});document.querySelector('#survey').addEventListener('submit',async e=>{e.preventDefault();let b=e.target.querySelector('button');b.disabled=true;let s=document.querySelector('#status');s.textContent='Enviando…';try{let r=await fetch('https://libreta-obra-interes.espi84.chatgpt.site/api/interest',{credentials:'omit',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(e.target)),source:window.testSource})});s.textContent=r.ok?'Gracias. Tu opinión quedó registrada. No se ha hecho ninguna compra.':'No se pudo guardar. Inténtalo más tarde.';if(r.ok)e.target.reset();}catch{s.textContent='No se pudo guardar. Inténtalo más tarde.'}b.disabled=false;});</script></body>
+</html>
