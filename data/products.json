@@ -27,7 +27,7 @@
         "terms": "one-time, per catalog"
       },
       "freeOffer": "Free 5-listing sample first",
-      "buyUrl": "https://buy.stripe.com/aFa00k4Ug2GTdg8d0u2ZO00",
+      "buyUrl": "https://buy.stripe.com/eVq28sbiE3KXcc47Ga2ZO01",
       "buyLabel": "Buy the full check: $29",
       "buyNote": "Full check: after paying, email us your bundle listings. Report within 5 business days of getting your payment and your listings. Cancel for a full refund until we reply to confirm we've got your listings.",
       "freeSample": {
@@ -44,9 +44,10 @@
           "text": [
             "Amazon has announced an update to its **Product bundling policy** that takes effect on **January 11, 2027**. Under the update, most product bundles listed as a single ASIN must be packaged by the original manufacturer or brand.",
             "Amazon lists exceptions, including bundles covered by a letter of authorization from the brands or manufacturers of all the products in the bundle, gift baskets in gifting browse nodes whose detail page clearly states the gifting intent, bundles in camera product types, and bundles created with Amazon's Virtual Bundles tool (which Amazon says may not yet be available for every store, brand or fulfillment channel). Amazon is also removing some earlier bundle restrictions.",
-            "Amazon says bundles that are still noncompliant after January 11 will be deactivated and become listing violations on the seller's Account Health dashboard, and that it will notify sellers by email."
+            "Amazon says bundles that are still noncompliant after January 11 will be deactivated and become listing violations on the seller's Account Health dashboard, and that it will notify sellers by email.",
+            "Amazon later said most bundle listings it flags will get 30 days from the violation notice to fix the issue or sell the inventory before the listing is deactivated. A notice can come at any time starting January 11, 2027. If a brand owner reports the listing, the 30 day period might not apply. This update does not apply to multipacks, which are multiple units of the same product."
           ],
-          "note": "Sources: Amazon's announcement [New requirements for product bundles starting January 11](https://sellercentral.amazon.com/seller-forums/discussions/t/da850a57-839d-4e38-a96f-298dbc450b69) on the Amazon Seller Forums (September 2026) and Amazon's [Product bundling policy](https://sellercentral.amazon.com/help/hub/reference/external/G200442350) page. Last checked October 21, 2026. Amazon can change its policies at any time, so always confirm in your own Seller Central account."
+          "note": "Sources: Amazon's announcement [New requirements for product bundles starting January 11](https://sellercentral.amazon.com/seller-forums/discussions/t/da850a57-839d-4e38-a96f-298dbc450b69) on the Amazon Seller Forums (September 2026), Amazon's later post [Grace period and clarifications for the product bundling policy](https://sellercentral.amazon.com/seller-forums/discussions/t/845c15e6-c47b-4dd5-b515-c0dea03fd087) on the Amazon Seller Forums (November 2026) and Amazon's [Product bundling policy](https://sellercentral.amazon.com/help/hub/reference/external/G200442350) page. Last checked November 27, 2026. Amazon can change its policies at any time, so always confirm in your own Seller Central account."
         },
         {
           "id": "what-you-get",
